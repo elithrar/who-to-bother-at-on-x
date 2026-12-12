@@ -181,12 +181,12 @@ export function CompanyForm({
       return;
     }
 
-    const unsubscribe = form.store.subscribe(() => {
+    const subscription = form.store.subscribe(() => {
       const values = form.store.state.values;
       onFormChange(values as Company);
     });
 
-    return unsubscribe;
+    return () => subscription.unsubscribe();
   }, [form.store, onFormChange]);
 
   return (

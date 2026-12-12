@@ -92,7 +92,7 @@ function RootLayout() {
             __html: `!function(){try{var e=localStorage.getItem('${THEME_STORAGE_KEY}')||'system';document.documentElement.className='system'===e?matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light':e}catch{document.documentElement.className=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}()`,
           }}
         />
-        {HeadContent()}
+        <HeadContent />
       </head>
       <body className="min-h-screen bg-white dark:bg-zinc-950">
         <ThemeProvider>

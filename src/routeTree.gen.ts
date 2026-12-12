@@ -9,53 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './app/__root'
-import { Route as StatsRouteImport } from './app/stats'
-import { Route as SponsorsRouteImport } from './app/sponsors'
-import { Route as SearchRouteImport } from './app/search'
-import { Route as OpengraphRouteImport } from './app/opengraph'
-import { Route as LoginRouteImport } from './app/login'
-import { Route as DashboardRouteImport } from './app/dashboard'
-import { Route as CompanyRouteImport } from './app/$company'
 import { Route as IndexRouteImport } from './app/index'
+import { Route as CompanyRouteImport } from './app/$company'
+import { Route as DashboardRouteImport } from './app/dashboard'
+import { Route as LoginRouteImport } from './app/login'
+import { Route as OpengraphRouteImport } from './app/opengraph'
+import { Route as SearchRouteImport } from './app/search'
+import { Route as SponsorsRouteImport } from './app/sponsors'
+import { Route as StatsRouteImport } from './app/stats'
 import { Route as ContributeIndexRouteImport } from './app/contribute/index'
-import { Route as OgSearchRouteImport } from './app/og.search'
-import { Route as OgCompanyRouteImport } from './app/og/$company'
-import { Route as ContributeEditRouteImport } from './app/contribute/edit'
 import { Route as ContributeAddRouteImport } from './app/contribute/add'
-import { Route as ContributeEditCompanyRouteImport } from './app/contribute/edit.$company'
-import { Route as ApiGithubForkRouteImport } from './app/api/github/fork'
-import { Route as ApiGithubCreatePrRouteImport } from './app/api/github/create-pr'
-import { Route as ApiGithubCompaniesRouteImport } from './app/api/github/companies'
+import { Route as ContributeEditRouteImport } from './app/contribute/edit'
+import { Route as OgCompanyRouteImport } from './app/og/$company'
+import { Route as OgSearchRouteImport } from './app/og.search'
 import { Route as ApiAuthSplatRouteImport } from './app/api/auth/$'
+import { Route as ApiGithubCompaniesRouteImport } from './app/api/github/companies'
+import { Route as ApiGithubCreatePrRouteImport } from './app/api/github/create-pr'
+import { Route as ApiGithubForkRouteImport } from './app/api/github/fork'
+import { Route as ContributeEditCompanyRouteImport } from './app/contribute/edit.$company'
 
-const StatsRoute = StatsRouteImport.update({
-  id: '/stats',
-  path: '/stats',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SponsorsRoute = SponsorsRouteImport.update({
-  id: '/sponsors',
-  path: '/sponsors',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SearchRoute = SearchRouteImport.update({
-  id: '/search',
-  path: '/search',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OpengraphRoute = OpengraphRouteImport.update({
-  id: '/opengraph',
-  path: '/opengraph',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompanyRoute = CompanyRouteImport.update({
@@ -63,9 +38,34 @@ const CompanyRoute = CompanyRouteImport.update({
   path: '/$company',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpengraphRoute = OpengraphRouteImport.update({
+  id: '/opengraph',
+  path: '/opengraph',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorsRoute = SponsorsRouteImport.update({
+  id: '/sponsors',
+  path: '/sponsors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatsRoute = StatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContributeIndexRoute = ContributeIndexRouteImport.update({
@@ -73,14 +73,9 @@ const ContributeIndexRoute = ContributeIndexRouteImport.update({
   path: '/contribute/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OgSearchRoute = OgSearchRouteImport.update({
-  id: '/og/search',
-  path: '/og/search',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OgCompanyRoute = OgCompanyRouteImport.update({
-  id: '/og/$company',
-  path: '/og/$company',
+const ContributeAddRoute = ContributeAddRouteImport.update({
+  id: '/contribute/add',
+  path: '/contribute/add',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContributeEditRoute = ContributeEditRouteImport.update({
@@ -88,24 +83,19 @@ const ContributeEditRoute = ContributeEditRouteImport.update({
   path: '/contribute/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContributeAddRoute = ContributeAddRouteImport.update({
-  id: '/contribute/add',
-  path: '/contribute/add',
+const OgCompanyRoute = OgCompanyRouteImport.update({
+  id: '/og/$company',
+  path: '/og/$company',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContributeEditCompanyRoute = ContributeEditCompanyRouteImport.update({
-  id: '/$company',
-  path: '/$company',
-  getParentRoute: () => ContributeEditRoute,
-} as any)
-const ApiGithubForkRoute = ApiGithubForkRouteImport.update({
-  id: '/api/github/fork',
-  path: '/api/github/fork',
+const OgSearchRoute = OgSearchRouteImport.update({
+  id: '/og/search',
+  path: '/og/search',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiGithubCreatePrRoute = ApiGithubCreatePrRouteImport.update({
-  id: '/api/github/create-pr',
-  path: '/api/github/create-pr',
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiGithubCompaniesRoute = ApiGithubCompaniesRouteImport.update({
@@ -113,10 +103,20 @@ const ApiGithubCompaniesRoute = ApiGithubCompaniesRouteImport.update({
   path: '/api/github/companies',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
+const ApiGithubCreatePrRoute = ApiGithubCreatePrRouteImport.update({
+  id: '/api/github/create-pr',
+  path: '/api/github/create-pr',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGithubForkRoute = ApiGithubForkRouteImport.update({
+  id: '/api/github/fork',
+  path: '/api/github/fork',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContributeEditCompanyRoute = ContributeEditCompanyRouteImport.update({
+  id: '/$company',
+  path: '/$company',
+  getParentRoute: () => ContributeEditRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -132,7 +132,7 @@ export interface FileRoutesByFullPath {
   '/contribute/edit': typeof ContributeEditRouteWithChildren
   '/og/$company': typeof OgCompanyRoute
   '/og/search': typeof OgSearchRoute
-  '/contribute': typeof ContributeIndexRoute
+  '/contribute/': typeof ContributeIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/github/companies': typeof ApiGithubCompaniesRoute
   '/api/github/create-pr': typeof ApiGithubCreatePrRoute
@@ -195,7 +195,7 @@ export interface FileRouteTypes {
     | '/contribute/edit'
     | '/og/$company'
     | '/og/search'
-    | '/contribute'
+    | '/contribute/'
     | '/api/auth/$'
     | '/api/github/companies'
     | '/api/github/create-pr'
@@ -265,46 +265,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/stats': {
-      id: '/stats'
-      path: '/stats'
-      fullPath: '/stats'
-      preLoaderRoute: typeof StatsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sponsors': {
-      id: '/sponsors'
-      path: '/sponsors'
-      fullPath: '/sponsors'
-      preLoaderRoute: typeof SponsorsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/search': {
-      id: '/search'
-      path: '/search'
-      fullPath: '/search'
-      preLoaderRoute: typeof SearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/opengraph': {
-      id: '/opengraph'
-      path: '/opengraph'
-      fullPath: '/opengraph'
-      preLoaderRoute: typeof OpengraphRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$company': {
@@ -314,39 +279,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompanyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opengraph': {
+      id: '/opengraph'
+      path: '/opengraph'
+      fullPath: '/opengraph'
+      preLoaderRoute: typeof OpengraphRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsors': {
+      id: '/sponsors'
+      path: '/sponsors'
+      fullPath: '/sponsors'
+      preLoaderRoute: typeof SponsorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stats': {
+      id: '/stats'
+      path: '/stats'
+      fullPath: '/stats'
+      preLoaderRoute: typeof StatsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contribute/': {
       id: '/contribute/'
       path: '/contribute'
-      fullPath: '/contribute'
+      fullPath: '/contribute/'
       preLoaderRoute: typeof ContributeIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/og/search': {
-      id: '/og/search'
-      path: '/og/search'
-      fullPath: '/og/search'
-      preLoaderRoute: typeof OgSearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/og/$company': {
-      id: '/og/$company'
-      path: '/og/$company'
-      fullPath: '/og/$company'
-      preLoaderRoute: typeof OgCompanyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contribute/edit': {
-      id: '/contribute/edit'
-      path: '/contribute/edit'
-      fullPath: '/contribute/edit'
-      preLoaderRoute: typeof ContributeEditRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contribute/add': {
@@ -356,25 +335,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContributeAddRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contribute/edit/$company': {
-      id: '/contribute/edit/$company'
-      path: '/$company'
-      fullPath: '/contribute/edit/$company'
-      preLoaderRoute: typeof ContributeEditCompanyRouteImport
-      parentRoute: typeof ContributeEditRoute
-    }
-    '/api/github/fork': {
-      id: '/api/github/fork'
-      path: '/api/github/fork'
-      fullPath: '/api/github/fork'
-      preLoaderRoute: typeof ApiGithubForkRouteImport
+    '/contribute/edit': {
+      id: '/contribute/edit'
+      path: '/contribute/edit'
+      fullPath: '/contribute/edit'
+      preLoaderRoute: typeof ContributeEditRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/github/create-pr': {
-      id: '/api/github/create-pr'
-      path: '/api/github/create-pr'
-      fullPath: '/api/github/create-pr'
-      preLoaderRoute: typeof ApiGithubCreatePrRouteImport
+    '/og/$company': {
+      id: '/og/$company'
+      path: '/og/$company'
+      fullPath: '/og/$company'
+      preLoaderRoute: typeof OgCompanyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/og/search': {
+      id: '/og/search'
+      path: '/og/search'
+      fullPath: '/og/search'
+      preLoaderRoute: typeof OgSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/github/companies': {
@@ -384,12 +370,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGithubCompaniesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
+    '/api/github/create-pr': {
+      id: '/api/github/create-pr'
+      path: '/api/github/create-pr'
+      fullPath: '/api/github/create-pr'
+      preLoaderRoute: typeof ApiGithubCreatePrRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/github/fork': {
+      id: '/api/github/fork'
+      path: '/api/github/fork'
+      fullPath: '/api/github/fork'
+      preLoaderRoute: typeof ApiGithubForkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contribute/edit/$company': {
+      id: '/contribute/edit/$company'
+      path: '/$company'
+      fullPath: '/contribute/edit/$company'
+      preLoaderRoute: typeof ContributeEditCompanyRouteImport
+      parentRoute: typeof ContributeEditRoute
     }
   }
 }

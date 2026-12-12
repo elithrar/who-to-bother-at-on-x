@@ -63,7 +63,7 @@ export const Route = createFileRoute("/contribute/edit/$company")({
   errorComponent: EditCompanyError,
 });
 
-function EditCompanyError({ error }: { error: Error }) {
+function EditCompanyError({ error }: { error: unknown }) {
   return (
     <div className="min-h-screen text-zinc-900 dark:text-zinc-100">
       <main className="mx-auto max-w-3xl px-6 pt-8 pb-16 md:pt-12 md:pb-24">
@@ -82,7 +82,7 @@ function EditCompanyError({ error }: { error: Error }) {
             Company Not Found
           </h2>
           <p className="mt-2 text-red-600 dark:text-red-500">
-            {error.message || "The company you're looking for doesn't exist."}
+            {error instanceof Error && error.message ? error.message : "The company you're looking for doesn't exist."}
           </p>
           <Link
             className="mt-6 inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700"

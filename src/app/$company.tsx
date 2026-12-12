@@ -99,7 +99,7 @@ export const Route = createFileRoute("/$company")({
     <div className="flex min-h-screen items-center justify-center bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       <div className="text-center">
         <h1 className="mb-4 font-medium text-2xl">Company Not Found</h1>
-        <p className="mb-6 text-zinc-600 dark:text-zinc-400">{error.message}</p>
+        <p className="mb-6 text-zinc-600 dark:text-zinc-400">{error instanceof Error ? error.message : "Company not found"}</p>
         <Link className="text-orange-600 underline" to="/">
           Back to home
         </Link>
